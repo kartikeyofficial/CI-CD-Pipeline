@@ -1,0 +1,24 @@
+name: Deploy Spring Boot Application to AWS EC2
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Deploy Via SSH
+        uses: appleboy//ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ubuntu
+          key: ${{ secrets.SSH_KEY}}
+          scripts:
+            /home/ubuntu/CI-CD-Pipeline
+            git pull
+            docker compose up -d --build
