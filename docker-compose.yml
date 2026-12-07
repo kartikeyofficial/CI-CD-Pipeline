@@ -1,8 +1,7 @@
 services:
-  app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    restart: unless-stopped
+  springboot-app:
+    build: .
+    container_name: springboot-app
     ports:
       - "8080:8080"
+    restart: always
