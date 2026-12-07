@@ -18,6 +18,6 @@ public class StudentController {
     @GetMapping
     ResponseEntity<String> getStudent(){
         studentService.getStudent();
-        return ResponseEntity.ok("Student Created finally Successfully");
+        return ResponseEntity.ok("Student get finally Successfully");
     }
 }
